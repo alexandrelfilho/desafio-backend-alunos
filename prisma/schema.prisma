@@ -1,0 +1,29 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Student {
+  id    String @id @default(uuid())
+  nome  String
+  email String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("alunos") // Garante que no banco a tabela se chame 'alunos'
+}
+
+model Course {
+  id     String @id @default(uuid())
+  titulo String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("cursos") // Garante que no banco a tabela se chame 'cursos'
+}
