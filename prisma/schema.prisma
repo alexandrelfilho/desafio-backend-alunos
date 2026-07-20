@@ -8,22 +8,39 @@ generator client {
 }
 
 model Student {
-  id    String @id @default(uuid())
-  nome  String
-  email String @unique
-
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("alunos") // Garante que no banco a tabela se chame 'alunos'
+  // Relacionamento 1:N com matriculas
+  matriculas Enrollment[]
+
+  @@map("alunos")
 }
 
 model Course {
-  id     String @id @default(uuid())
-  titulo String
-
+  id        String   @id @default(uuid())
+  titulo    String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@map("cursos") // Garante que no banco a tabela se chame 'cursos'
+  // Relacionamento 1:N com matriculas
+  matriculas Enrollment[]
+
+  @@map("cursos")
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  studentId String   @map("aluno_id")
+  courseId  String   @map("curso_id")
+  createdAt DateTime @default(now())
+
+  // Configuração das chaves estrangeiras apontando para os UUIDs
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("matriculas")
 }
