@@ -42,5 +42,8 @@ model Enrollment {
   student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
+  // EVITA DUPLICIDADE DE MATRÍCULA NO BANCO
+  @@unique([studentId, courseId])
+
   @@map("matriculas")
 }

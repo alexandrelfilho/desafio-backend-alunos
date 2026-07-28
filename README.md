@@ -1,36 +1,43 @@
-Desafio Backend - Sistema de Cadastro de Alunos 🎯
-Este projeto é uma API REST funcional desenvolvida para o 
-gerenciamento de alunos e cursos, como parte de um desafio prático de 
-backend.
+# Desafio Backend - Sistema de Cadastro de Alunos e Cursos 🎯
 
-🚀 Tecnologias Utilizadas
-Node.js (v24+)
-Express (Framework Web)
-TypeScript & tsx
-Prisma ORM (Comunicação com o banco)
-PostgreSQL (Banco de dados relacional)
+API REST desenvolvida para gerenciamento de alunos, cursos e matrículas como parte de um desafio prático de backend.
 
-📌 Status do Projeto: Sprint 2 Concluída! 🚀
-- Criação do Banco de Dados via Migrations.
-- Modelagem das tabelas alunos (`Student`), cursos (`Course`) e matrículas (`Enrollment`).
-- Implementação do CRUD completo de Alunos.
-- Implementação do sistema de relacionamentos e matrículas.
+## 🚀 Tecnologias Utilizadas
 
-🛠️ Endpoints Disponíveis
+- **Node.js** (v24+)
+- **Express** (Framework Web)
+- **TypeScript** & `tsx`
+- **Prisma ORM** (Comunicação e Migrations)
+- **PostgreSQL** (Banco de dados relacional)
 
-# Sprint 1 - Alunos
-- `POST /alunos` - Criar aluno
-- `GET /alunos` - Listar todos os alunos
-- `GET /alunos/:id` - Buscar aluno por ID
-- `PUT /alunos/:id` - Atualizar aluno
-- `DELETE /alunos/:id` - Deletar aluno
+---
 
-# Sprint 2 - Matrículas & Relacionamentos
-- `POST /matriculas` - Matricular um aluno em um curso
-- `GET /alunos/:id/cursos` - Listar todos os cursos de um aluno específico
-- `GET /cursos/:id/alunos` - Listar todos os alunos matriculados em um curso específico
+## 📌 Status do Projeto: Sprint 3 Concluída! 🚀
 
-⚙️ Como Rodar o Projeto Localmente
+- [x] **Sprint 1:** Banco de dados relacional & CRUD completo de Alunos.
+- [x] **Sprint 2:** Modelagem das tabelas de Cursos e Matrículas com relacionamentos N:N.
+- [x] **Sprint 3:** Regras de negócio, prevenção de matrículas duplicadas e tratamento de erros (Status 400 e 404).
+- [ ] **Sprint 4:** Organização da arquitetura em pastas, documentação (Swagger) e entrega final.
+
+---
+
+## 🛠️ Endpoints Disponíveis
+
+### 📌 Alunos
+- `POST /alunos` — Cadastrar um novo aluno
+- `GET /alunos` — Listar todos os alunos
+- `GET /alunos/:id` — Buscar um aluno por ID
+- `PUT /alunos/:id` — Atualizar dados de um aluno
+- `DELETE /alunos/:id` — Deletar um aluno
+
+### 📌 Matrículas & Cursos
+- `POST /matriculas` — Matricular um aluno em um curso *(Valida existência de aluno/curso e impede duplicidade)*
+- `GET /alunos/:id/cursos` — Listar todos os cursos de um aluno
+- `GET /cursos/:id/alunos` — Listar todos os alunos de um curso
+
+---
+
+## ⚙️ Como Rodar o Projeto Localmente
 1. Clone o repositório.
 2. Instale as dependências:
    ```bash

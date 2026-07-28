@@ -81,21 +81,54 @@ app.delete('/alunos/:id', async (req, res) => {
 // 📌 SPRINT 2 - RELACIONAMENTOS E MATRÍCULAS
 // ==========================================
 
-// 1. MATRICULAR UM ALUNO EM UM CURSO (POST)
+// 1. MATRICULAR UM ALUNO EM UM CURSO (POST) - SPRINT 3
 app.post('/matriculas', async (req, res) => {
   try {
     const { aluno_id, curso_id } = req.body;
 
+    // 1. Validar se o Aluno existe (Regra da Sprint 3)
+    const alunoExiste = await prisma.student.findUnique({
+      where: { id: aluno_id },
+    });
+
+    if (!alunoExiste) {
+      return res.status(404).json({ error: "Aluno não encontrado." });
+    }
+
+    // 2. Validar se o Curso existe (Regra da Sprint 3)
+    const cursoExiste = await prisma.course.findUnique({
+      where: { id: curso_id },
+    });
+
+    if (!cursoExiste) {
+      return res.status(404).json({ error: "Curso não encontrado." });
+    }
+
+    // 3. Validar se a Matrícula já existe (Regra da Sprint 3)
+    const matriculaExistente = await prisma.enrollment.findUnique({
+      where: {
+        studentId_courseId: {
+          studentId: aluno_id,
+          courseId: curso_id,
+        },
+      },
+    });
+
+    if (matriculaExistente) {
+      return res.status(400).json({ error: "Aluno já está matriculado neste curso." });
+    }
+
+    // 4. Se passou por todas as validações, cria a matrícula
     const novaMatricula = await prisma.enrollment.create({
       data: {
         studentId: aluno_id,
-        courseId: curso_id
-      }
+        courseId: curso_id,
+      },
     });
 
     return res.status(201).json(novaMatricula);
   } catch (error) {
-    return res.status(400).json({ error: "Erro ao realizar matrícula. Verifique se o aluno e o curso existem." });
+    return res.status(500).json({ error: "Erro interno no servidor ao realizar matrícula." });
   }
 });
 
