@@ -1,0 +1,122 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Sistema de Cadastro de Alunos e Cursos - API",
+    "version": "1.0.0",
+    "description": "API REST para gerenciamento de alunos, cursos e matrículas."
+  },
+  "paths": {
+    "/alunos": {
+      "get": {
+        "summary": "Listar todos os alunos",
+        "responses": {
+          "200": { "description": "Lista de alunos retornada com sucesso." }
+        }
+      },
+      "post": {
+        "summary": "Cadastrar um novo aluno",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string" },
+                  "email": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Aluno criado com sucesso." },
+          "400": { "description": "Erro nos dados ou e-mail já cadastrado." }
+        }
+      }
+    },
+    "/alunos/{id}": {
+      "get": {
+        "summary": "Buscar aluno por ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Aluno encontrado." },
+          "404": { "description": "Aluno não encontrado." }
+        }
+      },
+      "put": {
+        "summary": "Atualizar aluno por ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string" },
+                  "email": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Aluno atualizado." },
+          "404": { "description": "Aluno não encontrado." }
+        }
+      },
+      "delete": {
+        "summary": "Deletar aluno por ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "204": { "description": "Aluno removido com sucesso." },
+          "404": { "description": "Aluno não encontrado." }
+        }
+      }
+    },
+    "/matriculas": {
+      "post": {
+        "summary": "Matricular aluno em um curso",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aluno_id": { "type": "string" },
+                  "curso_id": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Matrícula realizada com sucesso." },
+          "400": { "description": "Aluno já matriculado no curso." },
+          "404": { "description": "Aluno ou Curso não encontrado." }
+        }
+      }
+    },
+    "/alunos/{id}/cursos": {
+      "get": {
+        "summary": "Listar cursos de um aluno",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Lista de cursos do aluno." },
+          "404": { "description": "Aluno não encontrado." }
+        }
+      }
+    },
+    "/cursos/{id}/alunos": {
+      "get": {
+        "summary": "Listar alunos de um curso",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Lista de alunos matriculados no curso." },
+          "404": { "description": "Curso não encontrado." }
+        }
+      }
+    }
+  }
+}
