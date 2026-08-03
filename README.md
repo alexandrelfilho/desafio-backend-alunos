@@ -61,7 +61,7 @@ src/
 ├── swagger.json     # Especificação OpenAPI da documentação
 └── server.ts        # Ponto de entrada da aplicação
 
----
+```
 
 ## ⚙️ Como Rodar o Projeto Localmente
 1. Clone o repositório.
